@@ -1,152 +1,135 @@
-# 🐾 PELITOS VETERINARIA — PROYECTO N.° 03: PELITOS CONECTA COMERCIAL 2026
+# Pelitos Veterinaria — Bot Multicuenta de WhatsApp + Panel Clínico (`v2.0.0`)
 
-> **«Expertos en cuidar a quien más te ama»**  
-> **Ubicación:** Huánuco, Perú  
-> **Responsable Técnico:** EDICZON – Practicante de Ingeniería de Software  
-> **Supervisión y Aprobación:** Gerencia General  
-> **Áreas Beneficiarias:** Recepción, Consultorio Médico, Estética, Farmacia Veterinaria y Pet Shop  
-> **Periodo de Ejecución:** 21 de octubre de 2026 al 17 de noviembre de 2026 (4 semanas)  
-> **Presupuesto:** S/ 0 en nuevas suscripciones (WhatsApp Business gratuito, VetPraxis, Google Contacts y hojas de control)
+Aplicación completa, segura y lista para compartir que conecta uno o varios números oficiales de **WhatsApp Business Platform Cloud API (Meta)** con atención automática en español peruano, envío de catálogos PDF y un **panel administrativo clínico en `/panel`** pensado para usarse sin saber programar.
 
 ---
 
-## 📋 I. Resumen Ejecutivo del Proyecto
+## 1. Instalación en 5 Minutos
 
-El proyecto **Pelitos Conecta Comercial 2026** transforma los tres números telefónicos institucionales de Pelitos Veterinaria en un ecosistema digital comercial organizado, profesional y medible. 
+### Opción A: Con Docker (Recomendada · Un solo comando)
+En cualquier servidor o computadora con Docker instalado:
 
-Mediante catálogos estructurados, un banco estandarizado de respuestas rápidas, un embudo de etiquetas comerciales y enlaces directos con códigos QR, los propietarios de mascotas en Huánuco pueden descubrir servicios médicos, experiencias de spa y productos de farmacia o pet shop directamente desde sus teléfonos móviles.
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+1. En el primer arranque, el contenedor genera automáticamente `ADMIN_TOKEN` (>= 32 caracteres) y `ENCRYPTION_KEY` (AES-256-GCM de 32 bytes) dentro del volumen persistente `./data/.runtime_secrets.json` (fuera de Git).
+2. Abre `https://tu-dominio/panel` (o en pruebas locales con `APP_ENV=development`: `http://localhost:8000/panel`).
+3. Completa el **Asistente de Primer Uso de 4 pasos** en pantalla:
+   - **Paso 1:** Crea y guarda tu clave de administrador.
+   - **Paso 2:** Conecta tu número de WhatsApp (validado en vivo contra Meta Graph API y guardado cifrado).
+   - **Paso 3:** Arrastra tus catálogos PDF y sincronízalos.
+   - **Paso 4:** Copia la URL `/webhook` para Meta y envía un mensaje de prueba.
+
+### Opción B: Sin Docker (Windows, Linux o macOS)
+1. **En Windows:** haz doble clic en `install.bat` (o ejecuta `.\install.bat` en terminal).
+2. **En Linux / macOS:**
+   ```bash
+   chmod +x install.sh
+   ./install.sh
+   ```
+El instalador comprueba Python `>= 3.11`, crea el entorno `.venv`, instala las dependencias fijadas de `requirements.txt`, prepara `.env` con SQLite local y levanta el panel en `http://localhost:8000/panel`.
 
 ---
 
-## 📱 II. Arquitectura de las Tres Cuentas Institucionales
+## 2. Descripción del Panel (`/panel`) e Identidad Visual
 
-| Canal Institucional | Número Telefónico | Responsable Operativo | Rol Comercial y Líneas Asignadas | Enlace de Prueba |
-|---|---|---|---|---|
-| **WhatsApp Recepción** | `+51 927 301 122` | **Diego** | Puerta de entrada, derivación, orientación, pedidos de **Farmacia Veterinaria** y **Pet Shop**. | [Abrir Chat](https://wa.me/51927301122?text=%C2%A1Hola%20Pelitos%20Veterinaria%21%20%F0%9F%90%BE%20Deseo%20informaci%C3%B3n%20general.) |
-| **WhatsApp Consultorio** | `+51 939 356 376` | **Dra. Julia** | Servicios médicos, vacunación, laboratorio clínico, profilaxis, cirugías y citas recurrentes. | [Abrir Chat](https://wa.me/51939356376?text=%C2%A1Hola%20Consultorio%20Pelitos%21%20%F0%9F%A9%BA%20Deseo%20agendar%20una%20cita%20m%C3%A9dica.) |
-| **WhatsApp Estética** | `+51 948 426 656` | **Antonella** | Catálogo de experiencias de spa, cotizaciones por tamaño/raza, deslanado y reservas por turnos. | [Abrir Chat](https://wa.me/51948426656?text=%C2%A1Hola%20Est%C3%A9tica%20Pelitos%21%20%E2%9C%82%EF%B8%8F%F0%9F%9B%81%20Deseo%20cotizar%20un%20servicio%20de%20ba%C3%B1o.) |
+El panel administrativo funciona 100 % sin CDNs ni internet externo, respetando una política `Content-Security-Policy` estricta (`default-src 'self'; connect-src 'self'`) con archivos locales (`/panel/styles.css`, `/panel/app.js` y `/public/logo.png`):
+
+- **Identidad institucional clínica**:
+  - ⚪ **Blanco (`#FFFFFF` / `#F7F8FC`)**: superficie principal limpia y equilibrada, evitando saturar la pantalla con fondos morados.
+  - 🟣 **Morado (`#6A2C91`)**: color institucional principal en cabecera, navegación activa, títulos y acciones primarias.
+  - 🟠 **Naranja (`#D9530F` / `#FB923C`)**: insignias destacadas, contadores y avisos relevantes.
+  - 🟡 **Amarillo (`#FBBF24`)**: llamadas a la acción principales (sincronización y cierre del asistente) con texto oscuro de alto contraste AA.
+  - Incluye **modo claro clínico, modo oscuro y modo automático** según el sistema.
+- **5 Pestañas organizadas para celular y escritorio**:
+  1. **Inicio:** estado del bot (activo/en espera), semáforo de salud del webhook, mensajes recibidos y respondidos hoy (`America/Lima`), última sincronización, avisos recientes y botones para **descargar/cargar configuración sin secretos (`.json`)**.
+  2. **Cuentas:** registro multicuenta validado contra Meta Graph API, campos secretos con botón mostrar/ocultar que se limpian tras guardar, y baja inmediata con borrado criptográfico.
+  3. **Catálogos:** zona de **arrastrar y soltar (`PDF`, `DOC`, `DOCX` hasta 100 MB)**, tabla con tamaño, fecha y estado, y sincronización con confirmación previa y barra de progreso.
+  4. **Pruebas:** envío de mensaje real (`POST /admin/test-message`, máx. 5/min) y simulador conversacional tolerante a errores ortográficos.
+  5. **Ayuda:** guías claras en español peruano sin tecnicismos.
 
 ---
 
-## 🗂️ III. Estructura de Entregables del Repositorio (10 Carpetas Obligatorias)
+## 3. Guía para Quien Reciba o Reutilice la App en Otro Negocio
 
-El proyecto está organizado conforme a lo establecido en la **Sección XV del Plan Técnico-Instructivo**:
+Para adaptar esta aplicación a otra clínica o empresa sin tocar código:
+1. Reemplaza el archivo `public/logo.png` por el logo del nuevo negocio.
+2. En `.env`, ajusta:
+   ```env
+   BUSINESS_NAME="Nombre de tu Negocio"
+   BRAND_COLOR="#6A2C91"
+   BUSINESS_TIMEZONE=America/Lima
+   PORT=8000
+   PUBLIC_BASE_URL=https://whatsapp.tunegocio.pe
+   ```
+3. Edita `knowledge/business.md` con los servicios, horarios, dirección y preguntas frecuentes reales (o impórtalos desde **Inicio -> Cargar configuración (.json)**).
+4. Arranca con `docker compose up -d` y sigue el asistente en `/panel`.
 
-```text
-c:\Users\edicz\Documents\proyecto_pelitos\proyecto_wasap\
-├── README.md                                       <-- Índice general y guía de navegación
-├── index.html                                      <-- Portal Web Interactivo y Cockpit Comercial
-│
-├── tools/                                          <-- Scripts de automatización y generación
-│   ├── generar_archivos_excel.py                   <-- Generador de libros XLSX con openpyxl
-│   ├── exportar_catalogo_json.py                   <-- Exportador de catálogo a CSV y JSON
-│   └── generar_enlaces_qr.py                       <-- Generador de enlaces wa.me y códigos QR
-│
-├── data/                                           <-- Fuentes de datos estructuradas
-│   ├── catalogo_maestro.json                       <-- 23 artículos con precios, fotos y enlaces
-│   ├── enlaces_whatsapp.json                       <-- Enlaces con texto URL-encoded
-│   └── respuestas_rapidas.json                     <-- 11 atajos estandarizados
-│
-├── 01_auditoria_y_seguridad/                       <-- Módulo 1: Auditoría de Cuentas
-│   ├── 01_Diagnostico_WhatsApp_Pelitos.xlsx        <-- Ficha oficial de diagnóstico en Excel
-│   ├── diagnostico_inicial_cuentas.md              <-- Reporte técnico de brechas identificadas
-│   ├── checklist_seguridad_dispositivos.md         <-- Control de sesiones y verificación en 2 pasos
-│   └── politica_seguridad_datos_clientes.md        <-- Normativa interna de protección de datos
-│
-├── 02_matriz_maestra/                              <-- Módulo 2: Matriz Maestra y Fichas Modelo
-│   ├── matriz_maestra_catalogos.xlsx               <-- Libro Excel oficial con 23 fichas
-│   ├── matriz_maestra_catalogos.csv                <-- Tabla exportable CSV
-│   ├── diccionario_datos_matriz.md                 <-- Especificación de campos y reglas de control
-│   └── fichas_modelo_muestra_aprobacion.md         <-- 5 fichas modelo con identidad de marca
-│
-├── 03_catalogos_comerciales/                       <-- Fichas Técnicas por Línea Comercial
-│   ├── consultorio_medico.md                       <-- 8 fichas médicas (Dra. Julia)
-│   ├── estetica_canina_felina.md                   <-- 5 experiencias de grooming y spa (Antonella)
-│   ├── farmacia_veterinaria.md                     <-- 5 productos de venta libre (Recepción)
-│   └── pet_shop.md                                 <-- 5 alimentos y accesorios (Recepción)
-│
-├── 04_configuracion_whatsapp/                      <-- Módulo 3: Configuración de la Atención
-│   ├── perfiles_institucionales.md                 <-- Textos de perfil, horarios y bienvenidas
-│   ├── banco_respuestas_rapidas.md                 <-- 11 atajos (/horario, /cita, /estetica)
-│   ├── sistema_etiquetas_comerciales.md            <-- Embudo de 10 etiquetas comerciales
-│   └── guion_atencion_y_cierre_comercial.md        <-- Metodología de 5 pasos para cerrar citas
-│
-├── 05_integracion_digital/                         <-- Módulo 4: Enlaces Web y Códigos QR
-│   ├── directorio_enlaces_wame.md                  <-- Directorio de enlaces wa.me
-│   ├── widget_web_pelitos.html                     <-- Widget multicanal flotante para la web
-│   ├── widget_web_pelitos.css                      <-- Estilos corporativos del widget
-│   ├── widget_web_pelitos.js                       <-- Lógica interactiva y analítica de clics
-│   └── protocolo_pruebas_moviles.md                <-- Matriz de validación en Android, iOS y PC
-│
-├── 06_indicadores/                                 <-- Módulo 5: Tablero y Métricas Comerciales
-│   ├── tablero_control_kpis.xlsx                   <-- Libro Excel de control diario y KPIs
-│   ├── metodologia_kpis_y_conversiones.md          <-- Fórmulas y metas de conversión comercial
-│   └── plantilla_registro_diario.md                <-- Hoja de control diario para el counter
-│
-├── 07_manual_operativo/                            <-- Módulo 6: Manuales de Operación
-│   ├── manual_administracion_whatsapp_business.md  <-- Manual paso a paso con capturas
-│   └── guia_rapida_para_personal.md                <-- Guía de bolsillo plastificable
-│
-├── 08_capacitacion/                                <-- Módulo 7: Capacitación del Personal
-│   ├── plan_capacitacion_personal.md               <-- Programa de 3 sesiones prácticas
-│   ├── simulaciones_10_casos_prueba.md             <-- 10 situaciones reales de role-playing
-│   └── rubrica_evaluacion_practica.md              <-- Rúbrica de evaluación sobre 20 puntos
-│
-├── 09_informes_y_seguimiento/                      <-- Módulo 8: Informes de Gestión
-│   ├── acta_aprobacion_e_inicio.md                 <-- Acta formal firmada por Gerencia y EDICZON
-│   ├── reporte_jornada_01_21oct2026.md             <-- Reporte oficial del Día 1
-│   ├── plantilla_reporte_diario.md                 <-- Formato institucional de reporte diario
-│   └── bitacora_cambios_e_incidencias.md           <-- Registro histórico de versiones y problemas
-│
-└── 10_proyeccion_api/                              <-- Módulo 9: Proyección Tecnológica Futura
-    ├── informe_tecnico_whatsapp_api.md             <-- Comparativa Business App vs. Cloud API y costos
-    └── hoja_ruta_escalabilidad_vetpraxis.md        <-- Arquitectura de integración con VetPraxis
+---
+
+## 4. Despliegue en VPS con HTTPS y Enlace del Webhook en Meta
+
+1. En un VPS Ubuntu/Debian con Docker y un dominio apuntando a la IP del servidor, clona el proyecto, copia `.env.example` a `.env`, define `PUBLIC_BASE_URL=https://bot.tudominio.pe` y `TRUST_PROXY=true`, y ejecuta:
+   ```bash
+   docker compose up -d --build
+   ```
+2. Configura **Caddy** para HTTPS automático con certificado Let's Encrypt (`/etc/caddy/Caddyfile`):
+   ```caddyfile
+   bot.tudominio.pe {
+       reverse_proxy 127.0.0.1:8000
+   }
+   ```
+   Recarga con `sudo systemctl reload caddy`.
+3. Entra a `https://bot.tudominio.pe/panel`, registra cada número de WhatsApp en **Cuentas** y luego en **Meta for Developers -> WhatsApp -> Configuración -> Webhook**:
+   - **URL de devolución de llamada:** `https://bot.tudominio.pe/webhook`
+   - **Token de verificación:** la frase de verificación de esa cuenta.
+   - Suscríbete al campo **`messages`**.
+
+---
+
+## 5. Rotación de Claves y Comandos de Mantenimiento
+
+```bash
+# Ejecutar toda la suite de tests (unitarios, integración, seguridad y setup wizard)
+python -m pytest -v
+
+# Verificar dependencias y formato/linting (Ruff)
+python -m pip check
+python -m ruff check .
+python -m ruff format --check .
+
+# Sincronizar catálogos por consola en todas las cuentas activas
+python sync.py
+
+# Rotar la clave maestra AES-256-GCM de la base de datos (incrementa key_version)
+OLD_ENCRYPTION_KEY="<CLAVE_ANTERIOR>" NEW_ENCRYPTION_KEY="<CLAVE_NUEVA>" python rotate_key.py
 ```
 
 ---
 
-## 🚀 IV. Cómo Ejecutar y Visualizar el Proyecto
+## 6. Solución de Problemas Comunes
 
-### 1. Abrir el Portal Web Interactivo (Cockpit Comercial)
-Para abrir el panel de control interactivo donde Gerencia y el equipo pueden explorar los catálogos, copiar respuestas y probar enlaces:
-- Haz doble clic en el archivo [`index.html`](index.html) para abrirlo en cualquier navegador (Google Chrome, Microsoft Edge, Firefox).
-- O ejecuta en PowerShell:
-  ```powershell
-  Start-Process index.html
-  ```
-
-### 2. Probar el Widget Web Flotante
-Para verificar la experiencia que tendrán los usuarios en la web de Pelitos Veterinaria:
-- Abre el archivo [`05_integracion_digital/widget_web_pelitos.html`](05_integracion_digital/widget_web_pelitos.html).
-
-### 3. Regenerar los Libros de Excel Oficiales
-Si se actualizan precios o datos en el futuro, los libros de Excel pueden reconstruirse automáticamente ejecutando:
-```powershell
-python tools/generar_archivos_excel.py
-python tools/exportar_catalogo_json.py
-python tools/generar_enlaces_qr.py
-```
+| Síntoma | Causa probable | Cómo resolverlo |
+|---|---|---|
+| `/panel` redirige o devuelve `403` en producción | Estás entrando por `http://` sin TLS o falta `TRUST_PROXY=true` detrás de tu proxy HTTPS. | Ingresa siempre con `https://` y asegúrate de tener `TRUST_PROXY=true` en `.env` si usas Caddy/Nginx/Railway/Render. |
+| Error `429` al conectar en `/panel` | Se superaron 5 intentos fallidos de clave en 15 minutos desde esa IP. | Espera los minutos indicados en la cabecera `Retry-After` e ingresa el `ADMIN_TOKEN` correcto. |
+| Meta rechaza guardar el número en **Cuentas** | El `access_token` expiró (era temporal de 24h) o el `Phone Number ID` no corresponde. | Genera un token permanente desde *Meta Business Settings -> Usuarios del sistema* con permisos `whatsapp_business_messaging` y `whatsapp_business_management`. |
+| El cliente recibe disculpa al pedir un catálogo | El archivo PDF fue borrado manualmente o aún no se sincronizó. | Sube el PDF en la pestaña **Catálogos** y pulsa **Sincronizar con WhatsApp**. |
 
 ---
 
-## 📊 V. Cronograma de Trabajo de 4 Semanas
+## 7. Checklist de Seguridad Antes de Salir a Producción
 
-| Periodo | Hito Principal | Entregables Clave | Estado |
-|---|---|---|---|
-| **Semana 1**<br>(21 – 27 oct) | **Auditoría, Planificación y Organización** | Diagnóstico de cuentas, Matriz Maestra y 5 fichas modelo | **Completado (Día 1)** |
-| **Semana 2**<br>(28 oct – 3 nov) | **Construcción y Configuración de Catálogos** | 4 líneas comerciales cargadas en WhatsApp Business | *Programado* |
-| **Semana 3**<br>(4 – 10 nov) | **Integración, Pruebas y Operación Comercial** | Enlaces wa.me, QR, widget web, etiquetas y piloto | *Programado* |
-| **Semana 4**<br>(11 – 17 nov) | **Optimización, Capacitación y Cierre Final** | Manuales, capacitación del equipo, KPIs y entrega | *Programado* |
+- [ ] `APP_ENV=production` y acceso exclusivo mediante **HTTPS** válido.
+- [ ] `TRUST_PROXY=true` únicamente detrás de un proxy inverso bajo tu control que sobrescriba `X-Forwarded-Proto` y `X-Forwarded-For`.
+- [ ] Verificar con `git status` que `.env`, `data/.runtime_secrets.json`, bases `.db` y catálogos privados **no** estén en Git.
+- [ ] Respaldar en un gestor de contraseñas seguro tanto tu `ADMIN_TOKEN` como la `ENCRYPTION_KEY` (si usaste auto-generación, respalda `./data/.runtime_secrets.json` fuera del servidor).
+- [ ] Configurar copias de seguridad cifradas periódicas del volumen `postgres_data`.
 
 ---
 
-## 🤝 VI. Criterios de Aceptación de Gerencia General
+## Licencia
 
-Conforme a la Sección XVI del plan, el proyecto se considerará aprobado al cumplirse:
-- [x] Las tres cuentas institucionales inventariadas y con propuesta de perfil formal.
-- [x] Cuatro catálogos comerciales estructurados en 23 fichas con validación médica y de estética.
-- [x] Banco de respuestas rápidas y sistema de 10 etiquetas comerciales listo para uso.
-- [x] Directorio de enlaces directos, códigos QR y widget web probados.
-- [x] Tablero de control de KPIs y registro diario de conversiones implementado en Excel.
-- [x] Manual operativo, plan de capacitación y simulaciones de prueba documentadas.
-- [x] Informe técnico de viabilidad y arquitectura para futura migración a WhatsApp Business API.
+Distribuido bajo licencia [MIT](LICENSE). Consulta el detalle de auditoría técnica en [`CAMBIOS_AUDITORIA.md`](CAMBIOS_AUDITORIA.md).

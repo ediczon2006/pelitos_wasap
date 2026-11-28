@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelitos Veterinaria — Panel de Atención por WhatsApp</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Saltar al contenido principal</a>
+
+  <!-- Región accesible de avisos (Toasts) -->
+  <div id="toastRegion" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Cabecera institucional blanca y limpia -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <img src="logo.png" alt="Logo oficial de Pelitos Veterinaria" class="brand-logo" />
+        <div class="brand-meta">
+          <span class="brand-title" id="headerBusinessName">Pelitos Veterinaria</span>
+          <span class="brand-subtitle">Atención Automática por WhatsApp <span class="version-pill" id="appVersionBadge">v2.0.0</span></span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <a class="btn btn-outline btn-sm" href="../index.html">Sitio web</a>
+        <div class="theme-switcher">
+          <label for="themeSelect" class="sr-only">Tema visual</label>
+          <select id="themeSelect" aria-label="Seleccionar tema claro u oscuro">
+            <option value="light">Modo claro clínico</option>
+            <option value="dark">Modo oscuro</option>
+            <option value="auto">Automático del sistema</option>
+          </select>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnOpenWizard">
+          Asistente inicial
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-shell">
+    <!-- Barra de acceso seguro en memoria (sin cookies ni almacenamiento local) -->
+    <section class="card session-card" aria-labelledby="sessionHeading">
+      <div class="session-grid">
+        <div class="session-info">
+          <h2 id="sessionHeading" class="section-title-sm">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9z"/></svg>
+            Llave de acceso del administrador
+          </h2>
+          <p class="helper-text">
+            Por tu seguridad, esta llave solo vive mientras tengas abierta esta pestaña y nunca queda guardada en el navegador.
+          </p>
+        </div>
+        <div class="session-actions">
+          <div class="secret-input-wrap">
+            <label for="adminToken" class="sr-only">Clave de administrador</label>
+            <input
+              type="password"
+              id="adminToken"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Ingresa tu clave de administrador (mín. 32 caracteres)..."
+            />
+            <button type="button" class="icon-btn toggle-secret" data-target="adminToken" aria-label="Mostrar u ocultar clave de administrador">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+            </button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnConnect">Conectar panel</button>
+          <button type="button" class="btn btn-ghost" id="btnClearSession">Cerrar sesión</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ASISTENTE DE PRIMER USO (4 PASOS) -->
+    <section id="setupWizardSection" class="card wizard-card hidden" aria-labelledby="wizardTitle">
+      <div class="wizard-header">
+        <div>
+          <span class="highlight-badge">Configuración guiada · 4 pasos simples</span>
+          <h1 id="wizardTitle">¡Bienvenido! Dejemos listo el WhatsApp de tu negocio</h1>
+          <p class="helper-text">Sigue estos cuatro pasos en orden. No necesitas conocimientos técnicos.</p>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnCloseWizard">Ir al panel completo</button>
+      </div>
+
+      <ol class="wizard-steps" aria-label="Pasos de configuración inicial">
+        <li class="wizard-step is-active" data-step-indicator="1"><span>1</span> Crear clave</li>
+        <li class="wizard-step" data-step-indicator="2"><span>2</span> Conectar número</li>
+        <li class="wizard-step" data-step-indicator="3"><span>3</span> Subir catálogos</li>
+        <li class="wizard-step" data-step-indicator="4"><span>4</span> Probar enlace</li>
+      </ol>
+
+      <!-- Paso 1 -->
+      <div class="wizard-pane" id="wizardStep1">
+        <h3>Paso 1: Crea o confirma tu clave de administrador</h3>
+        <p class="helper-text">
+          Esta clave protege el panel para que solo tú y las personas autorizadas puedan hacer cambios. Guárdala en un lugar seguro.
+        </p>
+        <div class="form-grid-single">
+          <div class="field">
+            <label for="wizAdminToken">Clave de administrador (al menos 32 caracteres sin espacios)</label>
+            <div class="secret-input-wrap">
+              <input type="password" id="wizAdminToken" autocomplete="new-password" placeholder="Pulsa «Generar clave segura» o escribe una propia..." />
+              <button type="button" class="icon-btn toggle-secret" data-target="wizAdminToken" aria-label="Mostrar u ocultar clave">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="err-wizAdminToken"></span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline" id="btnGenerateAdminKey">Generar clave segura automática</button>
+            <button type="button" class="btn btn-cta" id="btnSaveWizStep1">Guardar clave y continuar al Paso 2</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paso 2 -->
+      <div class="wizard-pane hidden" id="wizardStep2">
+        <h3>Paso 2: Ingresa los datos de tu cuenta en Meta</h3>
+        <p class="helper-text">
+          Usa el formulario de la pestaña <strong>Cuentas</strong> aquí debajo o salta este paso si agregarás tu número en unos minutos.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnWizGoAccounts">Ir a registrar mi número ahora</button>
+          <button type="button" class="btn btn-outline" id="btnWizToStep3">Continuar al Paso 3</button>
+        </div>
+      </div>
+
+      <!-- Paso 3 -->
+      <div class="wizard-pane hidden" id="wizardStep3">
+        <h3>Paso 3: Revisa o sube tus catálogos en PDF</h3>
+        <p class="helper-text">
+          Arrastra tus catálogos actualizados en la pestaña <strong>Catálogos</strong> y sincronízalos con WhatsApp.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnWizGoCatalogs">Abrir gestor de catálogos</button>
+          <button type="button" class="btn btn-outline" id="btnWizToStep4">Continuar al Paso 4</button>
+        </div>
+      </div>
+
+      <!-- Paso 4 -->
+      <div class="wizard-pane hidden" id="wizardStep4">
+        <h3>Paso 4: Enlaza el Webhook en Meta y envía una prueba</h3>
+        <p class="helper-text">
+          Copia esta dirección en <strong>Meta for Developers &rarr; WhatsApp &rarr; Configuración &rarr; URL de devolución de llamada</strong>:
+        </p>
+        <div class="copy-box">
+          <code id="wizWebhookUrl">/webhook</code>
+          <button type="button" class="btn btn-outline btn-sm" id="btnCopyWebhookWiz">Copiar dirección</button>
+        </div>
+        <div class="btn-row top-gap">
+          <button type="button" class="btn btn-outline" id="btnWizGoTests">Enviar un mensaje de prueba</button>
+          <button type="button" class="btn btn-cta" id="btnFinishWizard">Finalizar asistente</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGACIÓN PRINCIPAL POR PESTAÑAS -->
+    <nav class="tabs-nav" role="tablist" aria-label="Secciones del panel">
+      <button type="button" class="tab-btn is-active" role="tab" id="tabbtn-inicio" aria-selected="true" aria-controls="tabpanel-inicio" data-tab="inicio">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+        Inicio
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-cuentas" aria-selected="false" aria-controls="tabpanel-cuentas" data-tab="cuentas" tabindex="-1">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+        Cuentas
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-catalogos" aria-selected="false" aria-controls="tabpanel-catalogos" data-tab="catalogos" tabindex="-1">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        Catálogos
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-pruebas" aria-selected="false" aria-controls="tabpanel-pruebas" data-tab="pruebas" tabindex="-1">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+        Pruebas
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tabbtn-ayuda" aria-selected="false" aria-controls="tabpanel-ayuda" data-tab="ayuda" tabindex="-1">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41a2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .88-.36 1.68-.93 2.25z"/></svg>
+        Ayuda
+      </button>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- PESTAÑA 1: INICIO (ESTADO Y SALUD)                                 -->
+    <!-- ================================================================== -->
+    <section class="tab-panel" role="tabpanel" id="tabpanel-inicio" aria-labelledby="tabbtn-inicio">
+      <div class="kpi-grid">
+        <article class="card kpi-card">
+          <span class="kpi-label">Estado del asistente</span>
+          <strong class="kpi-value" id="kpiBotStatus">Sin conectar</strong>
+          <span class="kpi-foot" id="kpiAccountsCount">Ingresa tu llave arriba para ver datos</span>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">Semáforo del Webhook</span>
+          <div class="traffic-light" id="kpiWebhookSemaphore">
+            <span class="light-dot is-warn" id="semaphoreDot"></span>
+            <strong id="semaphoreLabel">Pendiente de verificar</strong>
+          </div>
+          <span class="kpi-foot" id="kpiWebhookUrl">/webhook</span>
+        </article>
+
+        <article class="card kpi-card kpi-highlight">
+          <span class="kpi-label">Mensajes de hoy</span>
+          <strong class="kpi-value"><span id="kpiInboundToday">0</span> recibidos · <span id="kpiOutboundToday">0</span> respondidos</strong>
+          <span class="kpi-foot">Horario local (America/Lima)</span>
+        </article>
+
+        <article class="card kpi-card">
+          <span class="kpi-label">Última sincronización de catálogos</span>
+          <strong class="kpi-value kpi-value-sm" id="kpiLastSync">Sin registro aún</strong>
+          <span class="kpi-foot" id="kpiPendingEscalations">0 derivaciones pendientes</span>
+        </article>
+      </div>
+
+      <div class="two-columns top-gap">
+        <section class="card">
+          <div class="card-head">
+            <h2>Avisos y eventos recientes</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshDashboard">Actualizar estado</button>
+          </div>
+          <p class="helper-text">Aquí se muestran avisos recientes sin exponer nunca claves ni teléfonos completos.</p>
+          <ul class="events-list" id="recentErrorsList">
+            <li class="empty-item">Conecta el panel con tu llave de administrador para consultar el estado en vivo.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Respaldar o llevar esta configuración a otra sede</h2>
+          <p class="helper-text">
+            Descarga una copia de tus textos, horarios, nombre del negocio y lista de catálogos <strong>sin incluir ninguna clave secreta</strong>, o carga un archivo existente.
+          </p>
+          <div class="btn-row top-gap">
+            <button type="button" class="btn btn-outline" id="btnExportConfig">
+              Descargar configuración (.json)
+            </button>
+            <label for="importConfigFile" class="btn btn-primary file-btn-label" tabindex="0">
+              Cargar configuración (.json)
+            </label>
+            <input type="file" id="importConfigFile" accept=".json,application/json" class="sr-only" />
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PESTAÑA 2: CUENTAS                                                 -->
+    <!-- ================================================================== -->
+    <section class="tab-panel hidden" role="tabpanel" id="tabpanel-cuentas" aria-labelledby="tabbtn-cuentas">
+      <div class="two-columns">
+        <section class="card">
+          <h2>Agregar o actualizar un número de WhatsApp</h2>
+          <p class="helper-text">
+            Comprobaremos los datos con Meta antes de guardarlos protegidos bajo llave en la base de datos.
+          </p>
+
+          <form id="configForm" autocomplete="off" novalidate>
+            <div class="field">
+              <label for="phone">Número de WhatsApp (con código de país, ej. +51927301122)</label>
+              <input type="text" id="phone" name="phone" placeholder="+51927301122" aria-describedby="err-phone" required />
+              <span class="field-error" id="err-phone"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="phone_number_id">Identificador del número (Phone Number ID)</label>
+                <input type="text" id="phone_number_id" name="phone_number_id" inputmode="numeric" placeholder="Solo números" aria-describedby="err-phone_number_id" required />
+                <span class="field-error" id="err-phone_number_id"></span>
+              </div>
+              <div class="field">
+                <label for="waba_id">Identificador de cuenta (WABA ID)</label>
+                <input type="text" id="waba_id" name="waba_id" inputmode="numeric" placeholder="Solo números" aria-describedby="err-waba_id" required />
+                <span class="field-error" id="err-waba_id"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="access_token">Token permanente de Meta (Access Token)</label>
+              <div class="secret-input-wrap">
+                <input type="password" id="access_token" name="access_token" autocomplete="new-password" placeholder="Pega aquí el token permanente..." aria-describedby="err-access_token" required />
+                <button type="button" class="icon-btn toggle-secret" data-target="access_token" aria-label="Mostrar u ocultar token de acceso">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                </button>
+              </div>
+              <span class="field-error" id="err-access_token"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="app_secret">Clave secreta de la App (App Secret)</label>
+                <div class="secret-input-wrap">
+                  <input type="password" id="app_secret" name="app_secret" autocomplete="new-password" placeholder="Clave secreta en Meta" aria-describedby="err-app_secret" required />
+                  <button type="button" class="icon-btn toggle-secret" data-target="app_secret" aria-label="Mostrar u ocultar App Secret">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" id="err-app_secret"></span>
+              </div>
+
+              <div class="field">
+                <label for="verify_token">Frase de verificación del Webhook (mín. 16 letras)</label>
+                <div class="secret-input-wrap">
+                  <input type="password" id="verify_token" name="verify_token" autocomplete="new-password" placeholder="Mínimo 16 caracteres" aria-describedby="err-verify_token" required />
+                  <button type="button" class="icon-btn toggle-secret" data-target="verify_token" aria-label="Mostrar u ocultar frase de verificación">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                  </button>
+                </div>
+                <span class="field-error" id="err-verify_token"></span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width" id="btnSaveConfig">
+              Comprobar en Meta y guardar número
+            </button>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Números registrados</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshAccounts">Actualizar lista</button>
+          </div>
+          <p class="helper-text">Puedes atender recepción, consultorio y estética desde este mismo sistema.</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Número</th>
+                  <th>Phone ID</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="accountsTableBody">
+                <tr>
+                  <td colspan="5" class="empty-cell">Conecta el panel para ver tus números registrados.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PESTAÑA 3: CATÁLOGOS                                               -->
+    <!-- ================================================================== -->
+    <section class="tab-panel hidden" role="tabpanel" id="tabpanel-catalogos" aria-labelledby="tabbtn-catalogos">
+      <div class="two-columns">
+        <section class="card">
+          <h2>Subir o reemplazar un catálogo</h2>
+          <p class="helper-text">
+            Recomendamos subir archivos <strong>PDF</strong> (máx. 100 MB) para que abran directo en cualquier celular. También se aceptan Word (<code>.doc</code> y <code>.docx</code>).
+          </p>
+
+          <div class="field">
+            <label for="uploadCatalogTarget">¿Qué catálogo vas a actualizar?</label>
+            <select id="uploadCatalogTarget">
+              <option value="servicios_medicos">Catálogo de Servicios Médicos</option>
+              <option value="petshop">Catálogo Petshop</option>
+              <option value="estetica">Catálogo Estética</option>
+              <option value="qr_generales">Documento QR y catálogos generales</option>
+              <option value="">Agregar como catálogo nuevo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="uploadCaption">Mensaje amable al enviar el archivo (opcional)</label>
+            <input type="text" id="uploadCaption" placeholder="Ej. ¡Aquí tienes nuestro catálogo actualizado de Pelitos!" />
+          </div>
+
+          <div
+            id="dropZone"
+            class="drop-zone"
+            tabindex="0"
+            role="button"
+            aria-label="Arrastra y suelta aquí tu archivo PDF, DOC o DOCX, o presiona Enter para elegirlo"
+          >
+            <svg class="drop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+            <strong>Arrastra aquí tu archivo PDF, DOC o DOCX</strong>
+            <span>o haz clic para buscarlo en tu computadora o celular</span>
+            <input type="file" id="catalogFileInput" accept=".pdf,.doc,.docx" class="sr-only" />
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2>Catálogos disponibles para los clientes</h2>
+              <p class="helper-text">Después de cambiar un archivo, pulsa el botón amarillo para actualizarlo en WhatsApp.</p>
+            </div>
+            <button type="button" class="btn btn-cta" id="btnAskSyncConfirm">
+              Sincronizar con WhatsApp
+            </button>
+          </div>
+
+          <div id="syncProgressWrap" class="progress-wrap hidden" aria-live="polite">
+            <span class="progress-label" id="syncProgressText">Preparando subida a WhatsApp...</span>
+            <div class="progress-track">
+              <div id="syncProgressBar" class="progress-fill progress-0"></div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Catálogo</th>
+                  <th>Archivo</th>
+                  <th>Tamaño</th>
+                  <th>Fecha</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="catalogsTableBody">
+                <tr>
+                  <td colspan="5" class="empty-cell">Conecta el panel para ver los catálogos cargados.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PESTAÑA 4: PRUEBAS                                                 -->
+    <!-- ================================================================== -->
+    <section class="tab-panel hidden" role="tabpanel" id="tabpanel-pruebas" aria-labelledby="tabbtn-pruebas">
+      <div class="two-columns">
+        <section class="card">
+          <h2>Enviar mensaje real a un celular</h2>
+          <p class="helper-text">
+            Comprueba que tu número de WhatsApp envía mensajes correctamente (máximo 5 envíos por minuto).
+          </p>
+          <form id="testMsgForm" autocomplete="off" novalidate>
+            <div class="field">
+              <label for="testPhoneId">¿Desde qué cuenta enviar?</label>
+              <select id="testPhoneId" name="phone_number_id">
+                <option value="">Automático (si tienes un solo número activo)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="testTo">Número de destino (solo números con código de país, sin el signo +)</label>
+              <input type="text" id="testTo" name="to" inputmode="numeric" placeholder="51987654321" aria-describedby="err-testTo" required />
+              <span class="field-error" id="err-testTo"></span>
+            </div>
+            <button type="submit" class="btn btn-primary full-width" id="btnSendTestMsg">
+              Enviar mensaje de prueba
+            </button>
+          </form>
+          <pre id="testMsgOutput" class="result-box hidden"></pre>
+        </section>
+
+        <section class="card">
+          <h2>Simulador rápido de respuestas</h2>
+          <p class="helper-text">
+            Escribe como si fueras un cliente (incluso con faltas de ortografía) para ver qué respondería el bot sin gastar mensajes.
+          </p>
+          <div class="chip-group">
+            <button type="button" class="chip" data-sim="Hola pasame el katalogo de estetika">katalogo de estetika</button>
+            <button type="button" class="chip" data-sim="Me envías tu catálogo?">Pedir catálogo general</button>
+            <button type="button" class="chip" data-sim="Tienen catlogo de servicos medikos?">servicos medikos</button>
+            <button type="button" class="chip" data-sim="Quiero hablar con un asesor urgente">Derivar a persona</button>
+          </div>
+          <form id="simForm" autocomplete="off" novalidate>
+            <div class="field">
+              <label for="simText">Mensaje de ejemplo del cliente</label>
+              <input type="text" id="simText" placeholder="Ej. Hola, quiero cotizar un baño para mi perrito..." required />
+            </div>
+            <button type="submit" class="btn btn-outline full-width" id="btnRunSim">Ver cómo responde el bot</button>
+          </form>
+          <pre id="simOutput" class="result-box hidden"></pre>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- PESTAÑA 5: AYUDA                                                   -->
+    <!-- ================================================================== -->
+    <section class="tab-panel hidden" role="tabpanel" id="tabpanel-ayuda" aria-labelledby="tabbtn-ayuda">
+      <div class="help-grid">
+        <article class="card">
+          <span class="highlight-badge">Guía rápida 1</span>
+          <h3>¿Cómo cambio los precios o catálogos cuando haya novedades?</h3>
+          <ol class="steps-text">
+            <li>Guarda tu nuevo catálogo en formato <strong>PDF</strong> desde Word o Canva.</li>
+            <li>Entra a la pestaña <strong>Catálogos</strong>, elige cuál vas a reemplazar y arrastra el archivo nuevo.</li>
+            <li>Haz clic en el botón amarillo <strong>Sincronizar con WhatsApp</strong> y confirma. ¡En segundos los clientes recibirán la versión nueva!</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <span class="highlight-badge">Guía rápida 2</span>
+          <h3>¿Cómo conecto este bot en el panel de Meta?</h3>
+          <ol class="steps-text">
+            <li>Registra tu número primero en la pestaña <strong>Cuentas</strong> eligiendo una frase de verificación de al menos 16 letras.</li>
+            <li>En Meta for Developers entra a <strong>WhatsApp &rarr; Configuración &rarr; Webhook</strong>.</li>
+            <li>Pega <code id="helpWebhookUrl">/webhook</code> y la misma frase de verificación, y activa la casilla <strong>messages</strong>.</li>
+          </ol>
+        </article>
+
+        <article class="card">
+          <span class="highlight-badge">Seguridad</span>
+          <h3>Recomendaciones para cuidar tus cuentas</h3>
+          <ul class="steps-text">
+            <li>Usa siempre el enlace seguro con candado (<strong>https://</strong>).</li>
+            <li>No compartas tu llave de administrador por chat; si cambia el personal encargado, genera una llave nueva.</li>
+            <li>Cuando des de baja un teléfono en la pestaña <strong>Cuentas</strong>, sus claves quedan borradas automáticamente.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL ACCESIBLE DE CONFIRMACIÓN ANTES DE BORRAR CACHÉ ANTERIOR DE CATÁLOGOS -->
+  <div id="confirmSyncModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalSyncTitle">
+    <div class="modal-card">
+      <h2 id="modalSyncTitle">¿Deseas actualizar y reemplazar los catálogos anteriores?</h2>
+      <p class="helper-text top-gap">
+        Esta acción limpiará la memoria de catálogos antiguos y archivos sueltos que ya no uses, y volverá a subir los catálogos vigentes a todas tus cuentas activas de WhatsApp.
+      </p>
+      <div class="btn-row top-gap-lg">
+        <button type="button" class="btn btn-ghost" id="btnCancelSyncModal">Cancelar</button>
+        <button type="button" class="btn btn-cta" id="btnConfirmSyncModal">Sí, limpiar anteriores y sincronizar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span><strong id="footerBusinessName">Pelitos Veterinaria</strong> · Atención Oficial WhatsApp Cloud API</span>
+    <span>Zona horaria: <code id="footerTimezone">America/Lima</code></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

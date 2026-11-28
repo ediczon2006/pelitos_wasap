@@ -1,0 +1,92 @@
+{
+  "catalogs": [
+    {
+      "id": "servicios_medicos",
+      "visible_name": "Catálogo de Servicios Médicos",
+      "keywords": [
+        "servicios medicos",
+        "servicio medico",
+        "medico",
+        "medicos",
+        "medicina",
+        "consultorio",
+        "consulta",
+        "vacunas",
+        "vacunacion",
+        "desparasitacion",
+        "laboratorio",
+        "cirugia",
+        "profilaxis",
+        "veterinario",
+        "veterinaria",
+        "salud",
+        "doctora"
+      ],
+      "filename": "Catalogo_Servicios_Medicos_Pelitos_2026_corregido.pdf",
+      "caption": "¡Aquí tienes nuestro Catálogo de Servicios Médicos de Pelitos! Revisa nuestras consultas, vacunas, análisis y cuidados veterinarios."
+    },
+    {
+      "id": "petshop",
+      "visible_name": "Catálogo Petshop",
+      "keywords": [
+        "petshop",
+        "pet shop",
+        "tienda",
+        "productos",
+        "alimento",
+        "alimentos",
+        "comida",
+        "croquetas",
+        "accesorios",
+        "juguetes",
+        "correas",
+        "camas",
+        "farmacia",
+        "antipulgas",
+        "pipetas",
+        "pastillas"
+      ],
+      "filename": "Catalogo_Petshop_Pelitos_2026_corregido.pdf",
+      "caption": "¡Te compartimos el Catálogo Petshop de Pelitos! Encuentra alimentos, accesorios, antipulgas y productos para engreír a tu mascota."
+    },
+    {
+      "id": "estetica",
+      "visible_name": "Catálogo Estética",
+      "keywords": [
+        "estetica",
+        "spa",
+        "grooming",
+        "bano",
+        "banos",
+        "corte",
+        "peluqueria",
+        "deslanado",
+        "hidromasaje",
+        "limpieza de oidos",
+        "unas",
+        "bano medicado"
+      ],
+      "filename": "Catalogo_Estetica_Pelitos_2026_corregido.pdf",
+      "caption": "¡Aquí tienes nuestro Catálogo de Estética y Spa Pelitos! Conoce nuestros baños relajantes, cortes de raza y tratamientos para tu engreído."
+    },
+    {
+      "id": "qr_generales",
+      "visible_name": "Documento QR y catálogos generales",
+      "keywords": [
+        "qr",
+        "codigo qr",
+        "codigos qr",
+        "general",
+        "generales",
+        "todos",
+        "completo",
+        "enlaces",
+        "resumen",
+        "documento qr",
+        "catalogos generales"
+      ],
+      "filename": "Documento_QR_Catalogos_Pelitos_2026.pdf",
+      "caption": "¡Te enviamos nuestro Documento QR y enlaces a los catálogos generales de Pelitos para que tengas todos nuestros canales a la mano!"
+    }
+  ]
+}

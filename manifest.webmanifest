@@ -1,0 +1,66 @@
+{
+  "id": "./",
+  "name": "Pelitos Veterinaria — Web y App Oficial",
+  "short_name": "Pelitos App",
+  "description": "Portal web y aplicación instalable de Pelitos Veterinaria en Huánuco: asistente inteligente tipo WhatsApp, agendador de citas, carnet digital de mascotas, catálogos PDF 2026 y panel del bot.",
+  "start_url": "./index.html?mode=app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#F6F7FB",
+  "theme_color": "#6A2C91",
+  "lang": "es-PE",
+  "dir": "ltr",
+  "categories": ["medical", "lifestyle", "shopping"],
+  "icons": [
+    {
+      "src": "public/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "public/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "public/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Asistente Chat IA",
+      "short_name": "Chat",
+      "description": "Consulta al asistente digital 24/7 de Pelitos Veterinaria",
+      "url": "./index.html?mode=app&tab=asistente",
+      "icons": [{ "src": "public/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Agendar Cita o Baño",
+      "short_name": "Agendar",
+      "description": "Arma tu solicitud directa para Consultorio, Estética o Petshop",
+      "url": "./index.html?mode=app&tab=agendar",
+      "icons": [{ "src": "public/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Carnet de Mascotas",
+      "short_name": "Mascotas",
+      "description": "Guarda tus engreídos y agenda en un toque",
+      "url": "./index.html?mode=app&tab=mascotas",
+      "icons": [{ "src": "public/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Catálogos PDF 2026",
+      "short_name": "Catálogos",
+      "description": "Explora y descarga los 4 catálogos oficiales de Pelitos",
+      "url": "./index.html?mode=app&tab=catalogos",
+      "icons": [{ "src": "public/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

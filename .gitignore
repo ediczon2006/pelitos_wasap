@@ -1,6 +1,35 @@
-.pytest_cache/
+# Entorno y secretos generados en primer arranque (nunca subir a Git)
+.env
+.env.*
+!.env.example
+data/.runtime_secrets.json
+data/branding_override.json
+
+# Bases de datos locales y respaldos
+data/*.db
+data/*.db-wal
+data/*.db-shm
+*.sqlite
+*.sqlite3
+
+# Catálogos binarios reales del negocio (solo se versiona catalogs.json y .gitkeep)
+catalogos/*.pdf
+catalogos/*.doc
+catalogos/*.docx
+
+# Logs y artefactos temporales
+logs/
+*.log
+
+# Cachés de Python, linters y entornos virtuales
 __pycache__/
 *.py[cod]
 *$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Sistema operativo
 .DS_Store
 Thumbs.db

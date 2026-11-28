@@ -1,0 +1,645 @@
+/* ==========================================================================
+   Pelitos App — Estilos de la Aplicación Principal en Pantalla de Inicio
+   Extiende paginas/styles.css con el contenedor interactivo de la App:
+   - Hero compacto + barra de estado clínico en tiempo real
+   - App Shell con barra lateral (desktop) / barra de pestañas (móvil)
+   - Módulo 1: Asistente Interactivo tipo WhatsApp (chat + respuestas + PDFs)
+   - Módulo 2: Agendar Cita y Cotizador Express en vivo
+   - Módulo 3: Explorador de Catálogos 2026 con búsqueda y filtros
+   - Módulo 4: Triaje Rápido y Estado Técnico del Bot
+   ========================================================================== */
+
+.home-main {
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 20px 68px;
+  flex: 1;
+}
+
+/* ---------- Hero Ejecutivo Compacto ---------- */
+.app-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.app-intro-copy {
+  max-width: 720px;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--orange-soft);
+  color: var(--orange);
+  border: 1px solid rgba(217, 83, 15, 0.22);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--orange);
+  box-shadow: 0 0 0 4px rgba(217, 83, 15, 0.18);
+}
+
+.hero-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.55rem);
+  line-height: 1.13;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.hero-title .accent-purple {
+  color: var(--purple);
+}
+
+.hero-title .accent-orange {
+  color: var(--orange);
+}
+
+.hero-subtitle {
+  font-size: 0.96rem;
+  color: var(--muted);
+}
+
+.app-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* ---------- Pelitos App Shell ---------- */
+.pelitos-app {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.app-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.app-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--purple);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.02em;
+}
+
+.app-topbar-title {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.app-topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.app-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.app-workspace {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  min-height: 540px;
+}
+
+/* Barra lateral de módulos de la App */
+.app-sidebar {
+  background: var(--surface-2);
+  border-right: 1px solid var(--border);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.app-nav-btn:hover {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.app-nav-btn.is-active {
+  background: var(--purple);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(106, 44, 145, 0.25);
+}
+
+.app-nav-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--purple);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.app-nav-btn.is-active .app-nav-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.app-nav-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.app-nav-text strong {
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.app-nav-text small {
+  font-size: 0.72rem;
+  opacity: 0.78;
+}
+
+.app-sidebar-footer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.app-sidebar-footer strong {
+  font-size: 0.8rem;
+  color: var(--purple);
+}
+
+.app-sidebar-footer p {
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Paneles activos de la App */
+.app-stage {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.app-panel {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.app-panel.is-active {
+  display: flex;
+}
+
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-head h2 {
+  font-size: 1.16rem;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.panel-head p {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* ---------- Módulo 1: Chat Asistente Pelitos ---------- */
+.chat-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.chat-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chat-chip {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.chat-chip:hover {
+  border-color: var(--purple);
+  background: var(--purple-soft);
+  color: var(--purple);
+}
+
+.chat-feed {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chat-msg {
+  max-width: 86%;
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chat-msg--bot {
+  align-self: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+}
+
+.chat-msg--user {
+  align-self: flex-end;
+  background: var(--purple);
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.chat-msg--urgent {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+
+.chat-msg-meta {
+  font-size: 0.71rem;
+  font-weight: 700;
+  opacity: 0.74;
+}
+
+.chat-msg-text {
+  white-space: pre-line;
+}
+
+.chat-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.chat-composer {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-composer input {
+  flex: 1;
+  border-radius: var(--radius-pill);
+  padding: 10px 16px;
+}
+
+/* ---------- Módulo 2: Agendar & Cotizar Express ---------- */
+.booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.species-toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.choice-pill {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+
+.choice-pill.is-selected {
+  background: var(--purple-soft);
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.ticket-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--green);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ticket-channel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+/* ---------- Módulo 3: Explorador Catálogos 2026 ---------- */
+.app-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.app-catalog-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.app-catalog-card h3 {
+  font-size: 1rem;
+  color: var(--text);
+  margin: 6px 0 4px;
+}
+
+.app-catalog-card p {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* ---------- Módulo 4: Triaje Rápido & Canales ---------- */
+.triage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.triage-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--purple);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.triage-card--orange {
+  border-top-color: var(--orange);
+}
+
+.triage-card h3 {
+  font-size: 0.98rem;
+  margin: 6px 0 4px;
+}
+
+.triage-card p {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+.triage-phone {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+.system-status-bar {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.system-status-bar p {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+/* ---------- Accesos Rápidos a Secciones Institucionales ---------- */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--purple);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--purple);
+}
+
+.hub-card--orange {
+  border-top-color: var(--orange);
+}
+
+.hub-index {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--orange);
+}
+
+.hub-card h3 {
+  font-size: 1rem;
+  margin: 4px 0;
+}
+
+.hub-card p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hub-arrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--purple);
+}
+
+/* ---------- Responsivo Pelitos App ---------- */
+@media (max-width: 980px) {
+  .app-workspace {
+    grid-template-columns: 1fr;
+  }
+  .app-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px;
+  }
+  .app-nav-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .app-nav-btn {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 8px;
+  }
+  .app-nav-text small,
+  .app-sidebar-footer {
+    display: none;
+  }
+  .booking-grid,
+  .triage-grid {
+    grid-template-columns: 1fr;
+  }
+  .hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home-main {
+    padding: 10px 12px 56px;
+  }
+  .app-stage {
+    padding: 14px;
+  }
+  .app-nav-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-catalog-grid,
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+  .chat-composer {
+    flex-direction: column;
+  }
+}
